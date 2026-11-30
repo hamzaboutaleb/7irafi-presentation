@@ -59,6 +59,9 @@ const architectureParts = [...architectureSlide.querySelectorAll('[data-architec
   lastStep: Number(element.dataset.architectureUntil ?? Infinity),
 }));
 architectureSlide.dataset.revealCount = String(1 + Math.max(...architectureParts.map(part => part.firstStep)));
+const jwtSlide = document.querySelector('.jwt-slide');
+const jwtParts = [...jwtSlide.querySelectorAll('[data-jwt-step]')];
+jwtSlide.dataset.revealCount = String(1 + Math.max(...jwtParts.map(part => Number(part.dataset.jwtStep))));
 let i18nLayoutTimer;
 let currentSlide = 0;
 
@@ -132,6 +135,17 @@ function updateArchitecture(slide, step, animateReveal) {
   }
 }
 
+function updateJwt(slide, step) {
+  if (slide !== jwtSlide) return;
+
+  for (const part of jwtParts) {
+    const first = Number(part.dataset.jwtStep);
+    // A card also hides when its whole state (why / what / refresh) is gone.
+    const last = Number(part.closest('[data-jwt-until]').dataset.jwtUntil);
+    part.toggleAttribute('data-jwt-visible', step >= first && step <= last);
+  }
+}
+
 function updateNavigation(animateReveal = false) {
   const slide = slides[currentSlide];
   const step = currentReveal(slide);
@@ -139,6 +153,7 @@ function updateNavigation(animateReveal = false) {
   updateTeam(slide, step, animateReveal);
   updateTechnologyStack(slide, step, animateReveal);
   updateArchitecture(slide, step, animateReveal);
+  updateJwt(slide, step);
   const canReveal = step < lastReveal(slide);
   const canUndoReveal = step > 0;
   previous.disabled = currentSlide === 0 && !canUndoReveal;
@@ -191,30 +206,3 @@ document.addEventListener('keydown', event => {
     moveSlide(event.key === 'ArrowRight' ? 1 : -1);
   }
 });
-
-const applicantButtons = [...document.querySelectorAll('.applicants__choice')];
-const applicantsCapture = document.querySelector('#applicants-capture');
-const applicantStatus = document.querySelector('.applicants__status');
-const electricianNames = document.querySelectorAll('#assignment-electrician, #directory-professional, #directory-result-professional');
-const omarCaptures = document.querySelectorAll('[data-omar-src]');
-
-for (const button of applicantButtons) {
-  button.addEventListener('click', () => {
-    if (button.hidden) return;
-
-    const { professional, name } = button.dataset;
-    applicantsCapture.src = `assets/product/accepted-${professional}.webp`;
-    applicantsCapture.alt = `${name} was accepted for the electrician job.`;
-    if (professional === 'omar') {
-      for (const capture of omarCaptures) {
-        capture.src = capture.dataset.omarSrc;
-        capture.alt = capture.dataset.omarAlt;
-      }
-    }
-
-    for (const label of electricianNames) label.textContent = name;
-    if (document.activeElement === button) button.closest('figure').focus();
-    for (const choice of applicantButtons) choice.hidden = true;
-    applicantStatus.textContent = `You chose ${name}.`;
-  });
-}

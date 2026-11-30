@@ -421,32 +421,6 @@ img.product__capture,
   border-radius: inherit;
 }
 
-.applicants__preview:focus:not(:focus-visible) {
-  outline: none;
-}
-
-/* Overlay the captured app buttons so both choices still work in the deck. */
-.applicants__choice {
-  position: absolute;
-  inset-inline-start: 77.26%;
-  inset-block-start: var(--choice-top);
-  width: 19.76%;
-  height: 9.76%;
-  border: 0;
-  border-radius: 12px;
-  background: transparent;
-  cursor: pointer;
-}
-
-.applicants__choice:hover {
-  background: rgb(0 0 0 / .08);
-}
-
-.applicants__choice:focus-visible {
-  outline: 3px solid var(--deep-teal);
-  outline-offset: 4px;
-}
-
 .product__reviews {
   display: grid;
   gap: var(--space-sm);
@@ -1258,20 +1232,20 @@ img.product__capture,
 .gateway-story__registry-links .gateway-story__packet { fill: var(--gateway-discovery); }
 
 @media screen {
-  .gateway-slide[data-reveal-step="0"] .gateway-story [data-reveal],
-  .gateway-slide[data-reveal-step="1"] .gateway-story :is([data-reveal="2"], [data-reveal="3"], [data-reveal="4"]),
-  .gateway-slide[data-reveal-step="2"] .gateway-story :is([data-reveal="3"], [data-reveal="4"]),
-  .gateway-slide[data-reveal-step="3"] .gateway-story [data-reveal="4"] {
+  .gateway-slide:is([data-reveal-step="0"], [data-reveal-step="1"]) .gateway-story [data-reveal],
+  .gateway-slide[data-reveal-step="2"] .gateway-story :is([data-reveal="3"], [data-reveal="4"], [data-reveal="5"]),
+  .gateway-slide[data-reveal-step="3"] .gateway-story :is([data-reveal="4"], [data-reveal="5"]),
+  .gateway-slide[data-reveal-step="4"] .gateway-story [data-reveal="5"] {
     visibility: hidden;
     opacity: 0;
     --gateway-hide-delay: var(--section-fade-time);
   }
 
-  .gateway-slide[data-reveal-step="0"] .gateway-story__instances {
+  .gateway-slide:is([data-reveal-step="0"], [data-reveal-step="1"]) .gateway-story__instances {
     transform: translate(-575px, -130px) scale(1.22);
   }
 
-  .gateway-slide:is([data-reveal-step="3"], [data-reveal-step="4"]) .gateway-story__registry-links {
+  .gateway-slide:is([data-reveal-step="4"], [data-reveal-step="5"]) .gateway-story__registry-links {
     opacity: .35;
   }
 }
@@ -1298,31 +1272,31 @@ img.product__capture,
     transition: transform var(--section-travel-time) var(--section-move-ease);
   }
 
-  .gateway-slide.active[data-reveal-step="0"] .gateway-story__instances {
+  .gateway-slide.active[data-reveal-step="1"] .gateway-story__instances {
     transition-delay: var(--section-fade-time);
   }
 
   /* Connect the registration paths once the instances reach the right side. */
-  .gateway-slide.active:not([data-reveal-step="0"]) .gateway-story__registration {
+  .gateway-slide.active:not([data-reveal-step="0"], [data-reveal-step="1"]) .gateway-story__registration {
     --gateway-enter-delay: var(--section-travel-time);
   }
 
-  .gateway-slide.active[data-reveal-step="1"] .gateway-story__registration-packet {
+  .gateway-slide.active[data-reveal-step="2"] .gateway-story__registration-packet {
     animation: gateway-travel 660ms calc(var(--section-travel-time) + var(--section-fade-time) + var(--packet-delay, 0ms)) linear both;
   }
 
-  .gateway-slide.active[data-reveal-step="2"] .gateway-story__lookup-packet,
-  .gateway-slide.active[data-reveal-step="3"] .gateway-story__incoming-packet,
-  .gateway-slide.active[data-reveal-step="4"] .gateway-story__forwarded-packet {
+  .gateway-slide.active[data-reveal-step="3"] .gateway-story__lookup-packet,
+  .gateway-slide.active[data-reveal-step="4"] .gateway-story__incoming-packet,
+  .gateway-slide.active[data-reveal-step="5"] .gateway-story__forwarded-packet {
     animation: gateway-travel var(--section-travel-time) var(--section-fade-time) linear both;
   }
 
-  .gateway-slide.active[data-reveal-step="2"] .gateway-story__registry-packet,
-  .gateway-slide.active[data-reveal-step="3"] .gateway-story__rewritten-packet {
+  .gateway-slide.active[data-reveal-step="3"] .gateway-story__registry-packet,
+  .gateway-slide.active[data-reveal-step="4"] .gateway-story__rewritten-packet {
     animation: gateway-travel var(--section-travel-time) calc(var(--section-fade-time) + var(--section-travel-time)) linear both;
   }
 
-  .gateway-slide.active[data-reveal-step="4"] .gateway-story__selected {
+  .gateway-slide.active[data-reveal-step="5"] .gateway-story__selected {
     --gateway-enter-delay: calc(var(--section-fade-time) + var(--section-travel-time));
   }
 }
@@ -1492,12 +1466,12 @@ img.product__capture,
   }
 
   .auth-story__runner {
-    animation: var(--auth-travel-animation, none) 560ms var(--auth-delay, 0ms) ease-in-out both;
+    animation: var(--auth-travel-animation, none) 1300ms var(--auth-delay, 0ms) ease-in-out both;
   }
 
   .auth-story__confirm,
   .auth-story__issued {
-    animation: var(--auth-emerge-animation, none) 240ms 520ms ease-out both;
+    animation: var(--auth-emerge-animation, none) 300ms 1250ms ease-out both;
   }
 
   .auth-slide.active[data-reveal-step="4"] .auth-story__expired {
@@ -3041,11 +3015,669 @@ img.product__capture,
   }
 
   .auth-slide.active[data-reveal-step="1"] .auth-story__confirm {
-    animation-delay: calc(var(--technical-opening-wait) + 560ms);
+    animation-delay: calc(var(--technical-opening-wait) + 1300ms);
   }
 }
 
 @media print {
   .slide { display: grid !important; }
   .slide-controls { display: none !important; }
+}
+
+/* Product Owner role: a four-step flow, one step per reveal.
+   Each arrow draws itself into the step it points to; earlier steps dim. */
+.po-role {
+  place-items: stretch;
+  color: var(--mint);
+  background: var(--deep-teal);
+}
+
+.po-role__content {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: var(--space-md);
+}
+
+.po-role__title {
+  margin: 0;
+  font-size: var(--type-title);
+  font-weight: var(--heading-weight);
+  line-height: 1;
+  letter-spacing: var(--title-tracking);
+  word-spacing: .12em;
+}
+
+.po-role__intro {
+  margin: 0;
+  color: #b3e8e7;
+  font-size: var(--type-subtitle);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+
+.po-role__flow {
+  --dot: 96px;
+  --gap: var(--space-xl);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-self: center;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.po-role__step {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-sm);
+  transition: opacity 450ms ease;
+}
+
+.po-role__step > * {
+  opacity: 0;
+  transform: translateY(.75rem);
+  transition: opacity 450ms ease, transform 450ms cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Arrow from the previous dot into this one. */
+.po-role__step + .po-role__step::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--dot) / 2 - 2px);
+  left: calc(-100% - var(--gap) + var(--dot) + var(--space-md));
+  width: calc(100% + var(--gap) - var(--dot) - 2 * var(--space-md));
+  height: 4px;
+  border-radius: 2px;
+  background: #4d8885;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 500ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.po-role__step + .po-role__step::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--dot) / 2 - 11px);
+  left: calc(-1 * var(--space-md) - 14px);
+  border-block: 11px solid transparent;
+  border-inline-start: 16px solid #4d8885;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.po-role__dot {
+  display: grid;
+  place-items: center;
+  width: var(--dot);
+  height: var(--dot);
+  margin-bottom: var(--space-sm);
+  border: 3px solid #a7df79;
+  border-radius: 50%;
+  color: #a7df79;
+  font-size: 44px;
+  font-weight: var(--heading-weight);
+}
+
+.po-role__step h3 {
+  margin: 0;
+  font-size: 52px;
+  font-weight: var(--heading-weight);
+  line-height: 1.05;
+  letter-spacing: -.04em;
+}
+
+.po-role__step p {
+  margin: 0;
+  max-width: 19ch;
+  color: #b3e8e7;
+  font-size: var(--type-body);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.po-role__step .po-role__example {
+  margin-top: var(--space-xs);
+  padding-inline-start: var(--space-sm);
+  border-inline-start: 3px solid #a7df79;
+  color: #a7df79;
+  font-size: var(--type-label);
+  font-style: italic;
+}
+
+/* Show step n when the reveal reaches n. */
+
+.po-role:is([data-reveal-step="1"], [data-reveal-step="2"], [data-reveal-step="3"], [data-reveal-step="4"]) .po-role__step:nth-child(1) > *,
+.po-role:is([data-reveal-step="2"], [data-reveal-step="3"], [data-reveal-step="4"]) .po-role__step:nth-child(2) > *,
+.po-role:is([data-reveal-step="3"], [data-reveal-step="4"]) .po-role__step:nth-child(3) > *,
+.po-role[data-reveal-step="4"] .po-role__step:nth-child(4) > * {
+  opacity: 1;
+  transform: none;
+  transition-delay: 300ms;
+}
+
+.po-role:is([data-reveal-step="2"], [data-reveal-step="3"], [data-reveal-step="4"]) .po-role__step:nth-child(2)::after,
+.po-role:is([data-reveal-step="3"], [data-reveal-step="4"]) .po-role__step:nth-child(3)::after,
+.po-role[data-reveal-step="4"] .po-role__step:nth-child(4)::after {
+  transform: none;
+}
+
+.po-role:is([data-reveal-step="2"], [data-reveal-step="3"], [data-reveal-step="4"]) .po-role__step:nth-child(2)::before,
+.po-role:is([data-reveal-step="3"], [data-reveal-step="4"]) .po-role__step:nth-child(3)::before,
+.po-role[data-reveal-step="4"] .po-role__step:nth-child(4)::before {
+  opacity: 1;
+  transition-delay: 300ms;
+}
+
+/* The step being explained stays bright; earlier ones dim (all bright again on the last step). */
+.po-role[data-reveal-step="2"] .po-role__step:nth-child(1),
+.po-role[data-reveal-step="3"] .po-role__step:is(:nth-child(1), :nth-child(2)) {
+  opacity: .4;
+}
+
+@media print {
+  .po-role__step > *,
+  .po-role__step + .po-role__step::before {
+    opacity: 1;
+    transform: none;
+  }
+
+  .po-role__step + .po-role__step::after { transform: none; }
+}
+
+/* Eureka registry table: service ID to address:port. */
+.gateway-story__address {
+  fill: var(--section-secondary);
+  font: 22px var(--deck-mono);
+}
+
+.gateway-story__table-id {
+  fill: var(--mint);
+  font: 650 26px var(--deck-mono);
+}
+
+.gateway-story__table-rule {
+  fill: none;
+  stroke: var(--section-border);
+  stroke-width: 2;
+}
+
+.gateway-story__lb {
+  font-size: 19px;
+}
+
+/* JWT slide: "why" first, then "what" after one reveal. */
+.jwt-slide {
+  --jwt-header: #f2a6b3;
+  --jwt-payload: #a7df79;
+  --jwt-signature: #8ecbf0;
+  place-items: stretch;
+  color: var(--mint);
+  background: var(--deep-teal);
+}
+
+.jwt-slide__state {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--space-xl);
+  transition: opacity 450ms ease, visibility 450ms;
+}
+
+.jwt-slide { display: grid; }
+
+
+
+.jwt-slide h2 {
+  margin: 0;
+  font-size: var(--type-title);
+  font-weight: var(--heading-weight);
+  line-height: 1;
+  letter-spacing: var(--title-tracking);
+}
+
+.jwt-slide h3 {
+  margin: 0;
+  font-size: 44px;
+  font-weight: var(--heading-weight);
+  letter-spacing: -.035em;
+}
+
+.jwt-slide__compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.jwt-slide__option {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-xl);
+  border: 2px solid #4d8885;
+  border-radius: var(--frame-radius);
+  background: #075856;
+  opacity: .72;
+}
+
+.jwt-slide__option.is-chosen {
+  border-color: var(--jwt-payload);
+  opacity: 1;
+}
+
+.jwt-slide__option h3 span {
+  margin-inline-start: var(--space-sm);
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--jwt-payload);
+  color: var(--deep-teal);
+  font-size: var(--type-note);
+  vertical-align: middle;
+  letter-spacing: 0;
+}
+
+.jwt-slide__option ul {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jwt-slide__option li {
+  position: relative;
+  padding-inline-start: 52px;
+  color: #b3e8e7;
+  font-size: var(--type-body);
+  line-height: 1.3;
+}
+
+.jwt-slide__option li::before {
+  position: absolute;
+  inset-inline-start: 0;
+  font-weight: 700;
+}
+
+.jwt-slide__option li.is-con::before { content: "✕"; color: var(--jwt-header); }
+.jwt-slide__option li.is-pro::before { content: "✓"; color: var(--jwt-payload); }
+
+.jwt-slide__note {
+  margin: 0;
+  color: #b3e8e7;
+  font-size: var(--type-body);
+  line-height: 1.3;
+}
+
+.jwt-slide__note strong { color: var(--mint); }
+
+.jwt-slide__token {
+  margin: 0;
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--card-radius);
+  background: #003836;
+  color: var(--mint);
+  font: 30px var(--deck-mono);
+  overflow-wrap: anywhere;
+}
+
+.jwt-slide .is-header { --part: var(--jwt-header); }
+.jwt-slide .is-payload { --part: var(--jwt-payload); }
+.jwt-slide .is-signature { --part: var(--jwt-signature); }
+.jwt-slide__token span { color: var(--part); }
+
+.jwt-slide__parts {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1fr;
+  align-items: stretch;
+  gap: var(--space-lg);
+}
+
+.jwt-slide__part {
+  display: grid;
+  align-content: start;
+  gap: var(--space-xs);
+  padding: var(--space-lg);
+  border: 2px solid var(--part);
+  border-radius: var(--frame-radius);
+  background: #075856;
+}
+
+.jwt-slide__part h3 { color: var(--part); }
+
+.jwt-slide__part p {
+  margin: 0 0 var(--space-xs);
+  color: #b3e8e7;
+  font-size: var(--type-label);
+}
+
+.jwt-slide__part pre {
+  margin: 0;
+  color: var(--mint);
+  font: 24px/1.45 var(--deck-mono);
+  white-space: pre;
+}
+
+
+
+.jwt-slide__what {
+  grid-template-rows: auto auto 1fr auto;
+}
+
+.jwt-slide__what .jwt-slide__parts {
+  align-self: center;
+}
+
+.jwt-slide__part {
+  min-height: 360px;
+}
+
+.jwt-slide__option.is-refresh {
+  border-color: var(--jwt-header);
+}
+
+.jwt-slide__option.is-refresh li.is-pro::before {
+  color: var(--jwt-header);
+}
+
+.jwt-slide__option li strong {
+  color: var(--mint);
+}
+
+
+/* JWT slide: every → shows the next [data-jwt-step] element (see updateJwt in slides.js). */
+.jwt-slide [data-jwt-step] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 500ms ease,
+    transform 650ms cubic-bezier(.22, 1, .36, 1),
+    visibility 500ms;
+}
+
+.jwt-slide .jwt-slide__state[data-jwt-step] { transform: none; }
+.jwt-slide__compare > .jwt-slide__option:first-child[data-jwt-step] { transform: translateX(-60px); }
+.jwt-slide__compare > .jwt-slide__option + .jwt-slide__option[data-jwt-step] { transform: translateX(60px); }
+.jwt-slide__token span[data-jwt-step] { transform: none; }
+
+.jwt-slide [data-jwt-step][data-jwt-visible] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+/* The token part glows once when its box appears. */
+@keyframes jwt-glow {
+  0% { text-shadow: none; }
+  40% { text-shadow: 0 0 18px currentColor; }
+  100% { text-shadow: none; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .jwt-slide__token span[data-jwt-visible] { animation: jwt-glow 900ms ease both; }
+}
+
+@media print {
+  .jwt-slide__why,
+  .jwt-slide__why [data-jwt-step] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Sign-up slide: extra steps for Kafka down (4), Kafka back (5) and a duplicate event (6). */
+@media screen {
+  .technical-story[data-reveal-step="5"] [data-story-cue="5"],
+  .technical-story[data-reveal-step="6"] [data-story-cue="6"] {
+    display: block;
+  }
+}
+
+.signup-slide [data-signup-only] {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 450ms ease, visibility 450ms;
+}
+
+.signup-slide[data-reveal-step="4"] [data-signup-only="4"],
+.signup-slide[data-reveal-step="5"] [data-signup-only="5"],
+.signup-slide[data-reveal-step="6"] [data-signup-only="6"] {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* While Kafka is down, the User side and the arrows fade back. */
+.signup-slide [data-ownership-reveal] { transition: opacity 450ms ease; }
+.signup-slide[data-reveal-step="4"] [data-ownership-reveal="2"] { opacity: .25; }
+
+.signup-story__bad-dot { fill: #c44d4d; stroke: #ffb7b7; stroke-width: 2; }
+.signup-story__bad-mark { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; }
+.ownership-story .signup-story__bad-text { fill: #ffb7b7; font-size: var(--type-label); font-weight: 700; }
+.ownership-story .signup-story__wait-text { fill: #ffb7b7; font-size: 22px; font-weight: 650; }
+.ownership-story .signup-story__ok-text { fill: #a7df79; font-size: 22px; font-weight: 700; }
+.signup-story__skip { fill: #126663; stroke: #a7df79; stroke-width: 2; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .signup-slide.active[data-reveal-step="4"] .signup-story__bad-dot,
+  .signup-slide.active[data-reveal-step="4"] .signup-story__bad-mark {
+    animation: signup-shake 500ms 300ms ease both;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .signup-slide.active[data-reveal-step="5"] .signup-story__resend-1,
+  .signup-slide.active[data-reveal-step="6"] .signup-story__resend-1 {
+    animation: gateway-travel 520ms 300ms ease-in-out both;
+  }
+
+  .signup-slide.active[data-reveal-step="5"] .signup-story__resend-2 {
+    animation: gateway-travel 520ms 850ms ease-in-out both;
+  }
+}
+
+@keyframes signup-shake {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.15); }
+  75% { transform: scale(1) rotate(-8deg); }
+  90% { transform: rotate(8deg); }
+  100% { transform: none; }
+}
+
+/* Eureka slide step 5: the next request is load-balanced to Jobs 2. */
+@media screen {
+  .gateway-slide:not([data-reveal-step="6"]) .gateway-story [data-reveal="6"] {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .gateway-slide[data-reveal-step="6"] .gateway-story__selected[data-reveal="5"],
+  .gateway-slide[data-reveal-step="6"] .gateway-story__forwarded-packet {
+    opacity: 0;
+  }
+
+  .gateway-slide[data-reveal-step="6"] .gateway-story__registry-links {
+    opacity: .35;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .gateway-slide.active[data-reveal-step="6"] .gateway-story__second-packet {
+    animation: gateway-travel var(--section-travel-time) var(--section-fade-time) linear both;
+  }
+
+  .gateway-slide.active[data-reveal-step="6"] .gateway-story__selected[data-reveal="6"] {
+    --gateway-enter-delay: calc(var(--section-fade-time) + var(--section-travel-time));
+  }
+}
+
+/* JWT slide step 6: the role is edited to ADMIN and the signature no longer matches. */
+.jwt-slide__role .is-admin { display: none; }
+
+.jwt-slide[data-reveal-step="6"] .jwt-slide__role .is-user,
+.jwt-slide[data-reveal-step="7"] .jwt-slide__role .is-user { display: none; }
+
+.jwt-slide[data-reveal-step="6"] .jwt-slide__role .is-admin,
+.jwt-slide[data-reveal-step="7"] .jwt-slide__role .is-admin {
+  display: inline;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: #c44d4d;
+  color: #fff;
+}
+
+.jwt-slide__reject {
+  margin-top: var(--space-sm) !important;
+  color: #ffb7b7 !important;
+  font-size: var(--type-label) !important;
+  font-weight: 650;
+}
+
+.jwt-slide__reject strong { color: #fff; }
+
+.jwt-slide__part.is-signature { transition: border-color 400ms ease, opacity 450ms ease, transform 650ms cubic-bezier(.22, 1, .36, 1), visibility 450ms; }
+
+.jwt-slide:is([data-reveal-step="6"], [data-reveal-step="7"]) .jwt-slide__part.is-signature,
+.jwt-slide:is([data-reveal-step="6"], [data-reveal-step="7"]) .jwt-slide__part.is-signature h3 {
+  border-color: #ff6b6b;
+  color: #ff8a8a;
+}
+
+.jwt-slide:is([data-reveal-step="6"], [data-reveal-step="7"]) .jwt-slide__token .is-signature {
+  color: #ff8a8a;
+  text-decoration: line-through;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .jwt-slide.active[data-reveal-step="6"] .jwt-slide__role .is-admin {
+    animation: jwt-flash 700ms ease both;
+  }
+
+  .jwt-slide.active[data-reveal-step="6"] .jwt-slide__part.is-signature {
+    animation: jwt-shake 500ms 400ms ease both;
+  }
+}
+
+@keyframes jwt-flash {
+  0% { background: transparent; color: inherit; }
+  50% { background: #ff6b6b; }
+  100% { background: #c44d4d; color: #fff; }
+}
+
+@keyframes jwt-shake {
+  0%, 100% { translate: 0; }
+  20% { translate: -10px; }
+  40% { translate: 10px; }
+  60% { translate: -6px; }
+  80% { translate: 6px; }
+}
+
+/* Focus: the part being explained stays bright, earlier parts dim. */
+.jwt-slide__part,
+.jwt-slide__refresh .jwt-slide__option:first-child {
+  transition: opacity 450ms ease, transform 650ms cubic-bezier(.22, 1, .36, 1), visibility 450ms, border-color 400ms ease;
+}
+
+.jwt-slide[data-reveal-step="4"] .jwt-slide__part.is-header[data-jwt-visible],
+.jwt-slide[data-reveal-step="5"] .jwt-slide__part:is(.is-header, .is-payload)[data-jwt-visible],
+.jwt-slide[data-reveal-step="6"] .jwt-slide__part.is-header[data-jwt-visible],
+.jwt-slide[data-reveal-step="9"] .jwt-slide__refresh .jwt-slide__option:first-child {
+  opacity: .4;
+}
+
+/* Flyway slide step 4: the history table and the "never edit" rule. */
+.migration-slide [data-migration-only] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 500ms ease, transform 650ms cubic-bezier(.22, 1, .36, 1), visibility 500ms;
+}
+
+.migration-slide[data-reveal-step="4"] [data-migration-only="4"] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+/* Fade the diagram back a little so the table is the focus. */
+.migration-slide [data-ownership-reveal],
+.migration-slide .ownership-story > :not(g, title, desc, defs) { transition: opacity 450ms ease; }
+.migration-slide[data-reveal-step="4"] .ownership-story > :not(.migration-story__history, title, desc, defs) { opacity: .45; }
+
+.ownership-story .migration-story__row { fill: var(--mint); font: 21px var(--deck-mono); }
+.ownership-story .migration-story__row.is-muted { fill: #80b7b5; }
+.ownership-story .migration-story__row.is-new { fill: #fff; font-weight: 700; }
+.migration-story__new-bg { fill: #1d7d58; }
+.ownership-story .migration-story__ok { fill: #a7df79; font-size: 24px; font-weight: 700; }
+.ownership-story .migration-story__table-name { fill: #a7df79; }
+.ownership-story .migration-story__rule { fill: #a7df79; font-size: var(--type-label); font-weight: 700; }
+
+/* Eureka slide step 0: only the title, big and centered, like the other technical slides. */
+@media screen {
+  .gateway-slide[data-reveal-step="0"] h2 {
+    transform: translate(calc(960px - var(--slide-inline) - 50%), calc(540px - var(--slide-top) - 50%)) scale(1.4);
+  }
+
+  .gateway-slide[data-reveal-step="0"] .gateway-story {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .gateway-slide.active h2 {
+    transition: transform var(--section-travel-time) var(--section-move-ease);
+  }
+
+  .gateway-slide.active .gateway-story {
+    transition: opacity var(--section-fade-time) var(--section-fade-ease) var(--section-travel-time), visibility 0s linear var(--section-travel-time);
+  }
+
+  .gateway-slide.active[data-reveal-step="0"] .gateway-story {
+    transition-delay: 0s, var(--section-exit-time);
+  }
+}
+
+/* Sign-in slide: labels on every moving dot, and the expiry story split into steps 4-7. */
+.auth-story .auth-story__hint {
+  fill: var(--section-secondary);
+  font: 600 19px var(--deck-mono);
+}
+
+.auth-story .auth-story__hint--coral { fill: var(--technical-event); }
+
+@media screen {
+  .technical-story[data-reveal-step="7"] [data-story-cue="7"] { display: block; }
+
+  .auth-slide:is([data-reveal-step="5"], [data-reveal-step="6"], [data-reveal-step="7"]) [data-auth-stage]:not([data-auth-stage="3"]) {
+    visibility: hidden;
+  }
+
+  .auth-story [data-auth-sub] {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 350ms ease, visibility 350ms;
+  }
+
+  .auth-slide[data-reveal-step="4"] [data-auth-sub~="4"],
+  .auth-slide[data-reveal-step="5"] [data-auth-sub~="5"],
+  .auth-slide[data-reveal-step="6"] [data-auth-sub~="6"],
+  .auth-slide[data-reveal-step="7"] [data-auth-sub~="7"] {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+@media print {
+  .auth-story [data-auth-sub]:not([data-auth-sub~="7"]) { display: none; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .auth-slide.active[data-reveal-step="4"] [data-auth-sub="4"] .auth-story__runner,
+  .auth-slide.active[data-reveal-step="5"] [data-auth-sub="5"] .auth-story__runner,
+  .auth-slide.active[data-reveal-step="6"] [data-auth-sub="6"] .auth-story__runner,
+  .auth-slide.active[data-reveal-step="7"] [data-auth-sub="7"] .auth-story__runner {
+    animation: gateway-travel 1500ms calc(350ms + var(--auth-delay, 0ms)) ease-in-out both;
+  }
 }

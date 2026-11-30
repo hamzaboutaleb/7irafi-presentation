@@ -41,15 +41,11 @@
     <section class="slide applicants" aria-labelledby="applicants-title" inert aria-hidden="true">
       <header class="applicants__intro">
         <h2 id="applicants-title">Choose your electrician.</h2>
-        <p class="applicants__status" role="status">Two electricians applied. Accept one to continue.</p>
+        <p class="applicants__status">Two electricians applied.</p>
       </header>
-      <figure class="applicants__preview product__capture" tabindex="-1">
+      <figure class="applicants__preview product__capture">
         <img id="applicants-capture" src="assets/product/applicants.webp" width="1680" height="902"
              alt="Youssef Amrani and Omar Bennani have applied for the electrician job.">
-        <button class="applicants__choice" type="button" style="--choice-top: 15.3%"
-                data-professional="youssef" data-name="Youssef Amrani" aria-label="Accept Youssef Amrani"></button>
-        <button class="applicants__choice" type="button" style="--choice-top: 65.19%"
-                data-professional="omar" data-name="Omar Bennani" aria-label="Accept Omar Bennani"></button>
       </figure>
     </section>
     <section class="slide product" aria-labelledby="conversation-title" inert aria-hidden="true">
@@ -155,6 +151,40 @@
             </div>
           </li>
         </ul>
+      </div>
+    </section>
+    <section class="slide po-role" data-reveal-step="0" data-reveal-count="5" aria-labelledby="po-role-title" inert aria-hidden="true">
+      <!-- Speaker: Youssef. Press → to reveal each card.
+           "The PO decides what we build and why. The Tech Lead decides how." -->
+      <div class="po-role__content">
+        <h2 class="po-role__title" id="po-role-title">Product Owner</h2>
+        <p class="po-role__intro">What we build, and why.</p>
+        <ol class="po-role__flow" role="list">
+          <li class="po-role__step">
+            <span class="po-role__dot">1</span>
+            <h3>Vision</h3>
+            <p>Who 7irafi is for and what problem it solves</p>
+            <p class="po-role__example">e.g. clients and local pros: one account can be both</p>
+          </li>
+          <li class="po-role__step">
+            <span class="po-role__dot">2</span>
+            <h3>Prioritize</h3>
+            <p>Core flow first: post → apply → chat → review</p>
+            <p class="po-role__example">e.g. contacting pros from the directory moved to the backlog</p>
+          </li>
+          <li class="po-role__step">
+            <span class="po-role__dot">3</span>
+            <h3>Define “done”</h3>
+            <p>User stories and acceptance criteria</p>
+            <p class="po-role__example">e.g. a pro is listed only with bio, category and city</p>
+          </li>
+          <li class="po-role__step">
+            <span class="po-role__dot">4</span>
+            <h3>Validate</h3>
+            <p>Test every feature before it is accepted</p>
+            <p class="po-role__example">e.g. checked on phone and in Arabic (right-to-left)</p>
+          </li>
+        </ol>
       </div>
     </section>
     <section class="slide technology" data-reveal-step="0" aria-labelledby="technology-title" inert aria-hidden="true">
@@ -419,11 +449,11 @@
         </p>
       </div>
     </section>
-    <section class="slide gateway-slide" data-reveal-count="5" data-reveal-step="0" aria-labelledby="gateway-title" inert aria-hidden="true">
+    <section class="slide gateway-slide" data-reveal-count="7" data-reveal-step="0" aria-labelledby="gateway-title" inert aria-hidden="true">
       <h2 id="gateway-title">Service discovery &amp; routing</h2>
       <svg class="gateway-story" viewBox="0 0 1680 728" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gateway-story-title gateway-story-desc">
         <title id="gateway-story-title">From service registration to a routed request</title>
-        <desc id="gateway-story-desc">Two example Jobs replicas and one User instance register with Eureka. The API Gateway fetches and caches the registry. When the browser requests /api/jobs, Nginx forwards /jobs to the gateway. The gateway matches the Jobs route and load balances to one available replica.</desc>
+        <desc id="gateway-story-desc">Two example Jobs instances and one User instance register with Eureka under their service ID with their address and port, so JOB-SERVICE lists two addresses. The API Gateway fetches and caches the registry. When the browser requests /api/jobs, Nginx forwards /jobs to the gateway. The gateway matches the Jobs route to lb://JOB-SERVICE and load balances: the first request goes to Jobs 1, the next to Jobs 2.</desc>
         <defs>
           <marker id="story-request-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse">
             <path d="M0 0 12 6 0 12Z" class="gateway-story__request-marker"/>
@@ -448,7 +478,7 @@
             <path d="M15 15h3m6 0h9m-18 9h3m6 0h9m-18 9h3m6 0h9"/>
           </symbol>
         </defs>
-        <g data-reveal="1" class="gateway-story__registration">
+        <g data-reveal="2" class="gateway-story__registration">
           <g class="gateway-story__registry-links">
             <path d="M1594 350H1648M1594 494H1648M1594 638H1648" class="gateway-story__discovery"/>
             <path d="M1648 638V110H1026" class="gateway-story__discovery gateway-story__discovery-arrow"/>
@@ -464,8 +494,18 @@
           <use href="#story-directory" x="754" y="84" width="52" height="52" class="gateway-story__icon gateway-story__registry-icon"/>
           <text x="826" y="104" class="gateway-story__name">Eureka</text>
           <text x="826" y="137" class="gateway-story__caption">Service registry</text>
+          <g class="gateway-story__table">
+            <rect x="300" y="468" width="890" height="232" rx="24" class="gateway-story__node"/>
+            <text x="332" y="516" class="gateway-story__caption">Service ID</text>
+            <text x="652" y="516" class="gateway-story__caption">Instances (address:port)</text>
+            <path d="M332 538H1158" class="gateway-story__table-rule"/>
+            <text x="332" y="586" class="gateway-story__table-id">JOB-SERVICE</text>
+            <text x="652" y="586" class="gateway-story__address">172.18.0.7:8083 · 172.18.0.8:8083</text>
+            <text x="332" y="646" class="gateway-story__table-id">USER-SERVICE</text>
+            <text x="652" y="646" class="gateway-story__address">172.18.0.5:8082</text>
+          </g>
         </g>
-        <g data-reveal="2">
+        <g data-reveal="3">
           <g class="gateway-story__registry-links">
             <path d="M856 280V182" class="gateway-story__discovery gateway-story__discovery-arrow"/>
             <path d="M896 181V279" class="gateway-story__discovery gateway-story__discovery-arrow"/>
@@ -479,7 +519,7 @@
           <use href="#story-router" x="851" y="298" width="50" height="50" class="gateway-story__icon"/>
           <text x="876" y="390" text-anchor="middle" class="gateway-story__name">API Gateway</text>
         </g>
-        <g data-reveal="3">
+        <g data-reveal="4">
           <path d="M249 350H401" class="gateway-story__request"/>
           <path d="M623 350H746" class="gateway-story__request"/>
           <text x="325" y="327" text-anchor="middle" class="gateway-story__path">/api/jobs</text>
@@ -495,42 +535,129 @@
           <circle r="8" class="gateway-story__packet gateway-story__rewritten-packet"
             style="offset-path: path('M623 350H746')"/>
         </g>
-        <g data-reveal="4">
+        <g data-reveal="5">
           <path d="M1005 350H1235" class="gateway-story__request"/>
           <text x="1120" y="327" text-anchor="middle" class="gateway-story__path">/jobs/**</text>
+          <text x="1120" y="386" text-anchor="middle" class="gateway-story__path gateway-story__lb">lb://JOB-SERVICE</text>
           <circle r="8" class="gateway-story__packet gateway-story__forwarded-packet"
             style="offset-path: path('M1005 350H1235')"/>
         </g>
+        <g data-reveal="6" class="gateway-story__second">
+          <path d="M1005 350H1210V494H1235" class="gateway-story__request"/>
+          <text x="1105" y="446" text-anchor="middle" class="gateway-story__path gateway-story__lb">2nd request</text>
+          <circle r="8" class="gateway-story__packet gateway-story__second-packet"
+            style="offset-path: path('M1005 350H1210V494H1235')"/>
+        </g>
         <g class="gateway-story__instances">
           <rect x="1236" y="291" width="358" height="118" rx="24" class="gateway-story__node"/>
-          <rect x="1236" y="291" width="358" height="118" rx="24" class="gateway-story__selected" data-reveal="4"/>
+          <rect x="1236" y="291" width="358" height="118" rx="24" class="gateway-story__selected" data-reveal="5"/>
           <use href="#story-server" x="1264" y="323" width="54" height="54" class="gateway-story__icon"/>
-          <text x="1340" y="343" class="gateway-story__name">Jobs</text>
-          <text x="1340" y="376" class="gateway-story__caption">Replica 1</text>
+          <text x="1340" y="343" class="gateway-story__name">Jobs 1</text>
+          <text x="1340" y="376" class="gateway-story__address">172.18.0.7:8083</text>
 
           <rect x="1236" y="435" width="358" height="118" rx="24" class="gateway-story__node"/>
+          <rect x="1236" y="435" width="358" height="118" rx="24" class="gateway-story__selected" data-reveal="6"/>
           <use href="#story-server" x="1264" y="467" width="54" height="54" class="gateway-story__icon"/>
-          <text x="1340" y="487" class="gateway-story__name">Jobs</text>
-          <text x="1340" y="520" class="gateway-story__caption">Replica 2</text>
+          <text x="1340" y="487" class="gateway-story__name">Jobs 2</text>
+          <text x="1340" y="520" class="gateway-story__address">172.18.0.8:8083</text>
 
           <rect x="1236" y="579" width="358" height="118" rx="24" class="gateway-story__node"/>
           <use href="#story-server" x="1264" y="611" width="54" height="54" class="gateway-story__icon"/>
-          <text x="1340" y="650" class="gateway-story__name">User</text>
+          <text x="1340" y="631" class="gateway-story__name">User</text>
+          <text x="1340" y="664" class="gateway-story__address">172.18.0.5:8082</text>
         </g>
       </svg>
     </section>
-    <section class="slide technical-story auth-slide" data-reveal-count="5" data-reveal-step="0" aria-labelledby="auth-title" inert aria-hidden="true">
+    <section class="slide technical-story ownership-slide signup-slide" data-reveal-count="7" data-reveal-step="0" aria-labelledby="account-title" inert aria-hidden="true">
+      <h2 id="account-title">How sign-up creates a profile</h2>
+      <div class="technical-story__content">
+        <div class="technical-story__cues">
+          <p data-story-cue="1" class="technical-story__cue">Auth saves the credentials and the registration event in one transaction.</p>
+          <p data-story-cue="2" class="technical-story__cue">The outbox relay publishes the saved event to Kafka.</p>
+          <p data-story-cue="3" class="technical-story__cue">User creates the profile with the same account ID.</p>
+          <p data-story-cue="4" class="technical-story__cue">If Kafka is down, nothing is lost: the event waits in the outbox and the relay retries.</p>
+          <p data-story-cue="5" class="technical-story__cue">When Kafka is back, the relay sends the waiting event and the profile is created.</p>
+          <p data-story-cue="6" class="technical-story__cue">If the same event arrives twice, User sees the profile exists and skips it.</p>
+        </div>
+        <svg class="ownership-story" viewBox="0 0 1680 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="account-diagram-title account-diagram-desc">
+          <title id="account-diagram-title">From account to profile</title>
+          <desc id="account-diagram-desc">Auth saves the credentials and registration event in one transaction. An outbox relay publishes users.registered to Kafka. User creates the profile if absent, using the same user ID. If Kafka is down the event waits in the outbox and is retried; a duplicate event is skipped.</desc>
+          <defs>
+            <marker id="account-solid-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10z" fill="var(--technical-link)"/></marker>
+            <marker id="account-event-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10z" fill="var(--technical-event)"/></marker>
+          </defs>
+          <rect x="183" y="113" width="133" height="41" rx="10" class="ownership-story__badge--teal"/>
+          <text x="249.5" y="140" class="ownership-story__small" text-anchor="middle">Sign up</text>
+          <path d="M250 162V221" class="ownership-story__edge ownership-story__edge--solid" marker-end="url(#account-solid-arrow)"/>
+          <rect x="30" y="230" width="440" height="266" rx="16" class="ownership-story__panel"/>
+          <text x="62" y="283" class="ownership-story__name" text-anchor="start">Auth</text>
+          <use href="#architecture-postgresql-mark" x="394" y="253" width="36" height="36" aria-hidden="true"/>
+          <text x="62" y="318" class="ownership-story__mono" text-anchor="start">auth_db</text>
+          <rect x="62" y="342" width="199" height="77" rx="12" fill="#126663"/>
+          <text x="83" y="389" class="ownership-story__label" text-anchor="start">Credentials</text>
+          <rect x="275" y="342" width="162" height="77" rx="12" fill="#603e45" stroke="#a57880"/>
+          <path d="M293 366h35v23h-35z m1-20 16 9 17-9" fill="none" stroke="var(--technical-event)" stroke-width="2.3" stroke-linejoin="round"/>
+          <text x="342" y="389" class="ownership-story__label" text-anchor="start">Outbox</text>
+          <path d="M62 436v7a8 8 0 0 0 8 8h359a8 8 0 0 0 8-8v-7" class="ownership-story__bracket"/>
+          <text x="250" y="478" class="ownership-story__small" text-anchor="middle">Same transaction</text>
+          <g data-ownership-reveal="1">
+            <path d="M447 380H701" class="ownership-story__edge ownership-story__edge--event" marker-end="url(#account-event-arrow)"/>
+            <text x="584" y="359" class="ownership-story__mono" text-anchor="middle">users.registered</text>
+            <rect x="710" y="297" width="230" height="168" rx="16" class="ownership-story__dark"/>
+            <g fill="#004c4a" stroke="#b3e8e7" stroke-width="2.4"><path d="M808 324v57m0-27 32-18m-32 18 32 17"/><circle cx="808" cy="324" r="6"/><circle cx="808" cy="354" r="6"/><circle cx="808" cy="381" r="6"/><circle cx="840" cy="336" r="6"/><circle cx="840" cy="371" r="6"/></g>
+            <text x="825" y="436" class="ownership-story__inverse" text-anchor="middle">Kafka</text>
+            <circle r="8" class="ownership-story__pulse ownership-story__pulse--event" data-ownership-motion="1" style="offset-path:path('M447 380H701')"/>
+          </g>
+          <g data-ownership-reveal="2">
+            <path d="M949 380H1198" class="ownership-story__edge ownership-story__edge--event" marker-end="url(#account-event-arrow)"/>
+            <rect x="1207" y="230" width="442" height="266" rx="16" class="ownership-story__panel"/>
+            <text x="1239" y="283" class="ownership-story__name" text-anchor="start">User</text>
+          <use href="#architecture-postgresql-mark" x="1573" y="253" width="36" height="36" aria-hidden="true"/>
+            <text x="1239" y="318" class="ownership-story__mono" text-anchor="start">user_db</text>
+            <rect x="1239" y="342" width="378" height="116" rx="13" fill="#126663"/>
+            <circle cx="1291" cy="400" r="28" fill="#125b59" stroke="#80d9d8" stroke-width="2"/>
+            <circle cx="1291" cy="393" r="6.5" fill="none" stroke="var(--technical-link)" stroke-width="2.5"/><path d="M1278 414c0-10 26-10 26 0" fill="none" stroke="var(--technical-link)" stroke-width="2.5"/>
+            <text x="1340" y="394" class="ownership-story__label" text-anchor="start">Profile</text>
+            <text x="1340" y="425" class="ownership-story__small" text-anchor="start">Same user ID</text>
+            <circle r="8" class="ownership-story__pulse ownership-story__pulse--event" data-ownership-motion="2" style="offset-path:path('M949 380H1198')"/>
+          </g>
+          <g class="signup-story__failure" data-signup-only="4">
+            <circle cx="925" cy="305" r="26" class="signup-story__bad-dot"/>
+            <path d="M914 294l22 22m0-22-22 22" class="signup-story__bad-mark"/>
+            <text x="825" y="520" class="signup-story__bad-text" text-anchor="middle">Kafka is down</text>
+            <text x="250" y="545" class="signup-story__wait-text" text-anchor="middle">Event waits in the outbox</text>
+            <text x="250" y="580" class="ownership-story__mono" text-anchor="middle">retry 1s → 2s → 4s … 5 min</text>
+          </g>
+          <g data-signup-only="5">
+            <text x="825" y="520" class="signup-story__ok-text" text-anchor="middle">✓ Kafka is back</text>
+            <text x="250" y="545" class="signup-story__ok-text" text-anchor="middle">Relay sends the waiting event</text>
+            <circle r="8" class="ownership-story__pulse ownership-story__pulse--event signup-story__resend-1" style="offset-path:path('M447 380H701')"/>
+            <circle r="8" class="ownership-story__pulse ownership-story__pulse--event signup-story__resend-2" style="offset-path:path('M949 380H1198')"/>
+          </g>
+          <g data-signup-only="6">
+            <text x="825" y="520" class="signup-story__wait-text" text-anchor="middle">Same event again</text>
+            <rect x="1239" y="520" width="378" height="64" rx="13" class="signup-story__skip"/>
+            <text x="1428" y="560" class="signup-story__ok-text" text-anchor="middle">Profile exists → skip</text>
+            <circle r="8" class="ownership-story__pulse ownership-story__pulse--event signup-story__resend-1" style="offset-path:path('M949 380H1198')"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+    <section class="slide technical-story auth-slide" data-reveal-count="8" data-reveal-step="0" aria-labelledby="auth-title" inert aria-hidden="true">
       <h2 id="auth-title">Sign-in and session refresh</h2>
       <div class="technical-story__content">
         <div class="technical-story__cues">
           <p data-story-cue="1" class="technical-story__cue">Auth checks the password against its stored hash.</p>
           <p data-story-cue="2" class="technical-story__cue">One token authorizes requests. The other renews the session.</p>
           <p data-story-cue="3" class="technical-story__cue">The gateway verifies the access token before forwarding.</p>
-          <p data-story-cue="4" class="technical-story__cue">If the access token expires, the browser refreshes the session and retries once.</p>
+          <p data-story-cue="4" class="technical-story__cue">After 30 minutes the access token expires: the gateway answers 401.</p>
+          <p data-story-cue="5" class="technical-story__cue">Angular sends the refresh token to Auth to ask for a new pair.</p>
+          <p data-story-cue="6" class="technical-story__cue">Auth checks it, revokes it, and returns a new access token and a new refresh token.</p>
+          <p data-story-cue="7" class="technical-story__cue">Angular retries the original request once, with the new access token.</p>
         </div>
         <svg class="auth-story" viewBox="0 0 1680 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="auth-diagram-title auth-diagram-desc">
           <title id="auth-diagram-title">How 7irafi signs in and refreshes a session</title>
-          <desc id="auth-diagram-desc">Auth verifies the password against its BCrypt hash and issues an access token and a refresh token. Angular sends the access token with protected API requests. The gateway validates the JWT. After a 401, Angular refreshes through Auth, replacing both tokens, then retries the request once.</desc>
+          <desc id="auth-diagram-desc">Auth verifies the password against its BCrypt hash and issues an access token and a refresh token. Angular sends the access token with protected API requests. The gateway validates the JWT. After 30 minutes the access token expires and the gateway answers 401. Angular sends the refresh token to Auth, which revokes it and returns a new pair, then Angular retries the request once.</desc>
           <defs>
             <marker id="auth-request-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
               <path d="M0 0 10 5 0 10z" fill="var(--technical-link)"/>
@@ -582,6 +709,7 @@
             <ellipse cx="1540" cy="164" rx="54" ry="20" class="auth-story__panel"/>
             <path d="M1486 164v63c0 26 108 26 108 0v-63m-108 29c0 26 108 26 108 0" class="auth-story__icon"/>
             <text x="1540" y="291" text-anchor="middle">BCrypt hash</text>
+            <text x="487" y="358" text-anchor="middle" class="auth-story__hint">email + password</text>
             <circle r="9" class="auth-story__runner" style="offset-path:path('M375 376H965V197H1069')"/>
           </g>
 
@@ -592,8 +720,11 @@
               <use href="#auth-access-token" x="76" y="373"/>
               <use href="#auth-refresh-token" x="212" y="373"/>
             </g>
+            <text x="487" y="358" text-anchor="middle" class="auth-story__hint">access + refresh</text>
+            <text x="144" y="452" text-anchor="middle" class="auth-story__hint">30 min</text>
+            <text x="276" y="452" text-anchor="middle" class="auth-story__hint auth-story__hint--coral">7 days</text>
             <circle r="9" class="auth-story__runner" style="offset-path:path('M1069 187H955V367H375')"/>
-            <circle r="9" class="auth-story__runner auth-story__runner--coral" style="offset-path:path('M1069 207H975V385H375');--auth-delay:140ms"/>
+            <circle r="9" class="auth-story__runner auth-story__runner--coral" style="offset-path:path('M1069 207H975V385H375');--auth-delay:300ms"/>
           </g>
 
           <g data-auth-stage="2">
@@ -604,34 +735,58 @@
             <g class="auth-story__confirm">
               <use href="#auth-check" x="739" y="277"/>
             </g>
+            <text x="487" y="404" text-anchor="middle" class="auth-story__hint">Bearer token</text>
+            <text x="739" y="490" text-anchor="middle" class="auth-story__hint">checks signature + expiry</text>
+            <text x="1022" y="556" text-anchor="middle" class="auth-story__hint">X-User-Id</text>
             <circle r="9" class="auth-story__runner" style="offset-path:path('M375 376H965V526H1069')"/>
           </g>
 
           <g data-auth-stage="3">
-            <g class="auth-story__expired">
-              <use href="#auth-access-token" x="79" y="353"/>
+            <g data-auth-sub="4 5">
+              <g opacity=".35"><use href="#auth-access-token" x="79" y="353"/></g>
               <use href="#auth-refresh-token" x="210" y="353"/>
+              <text x="139" y="430" text-anchor="middle" class="auth-story__hint auth-story__hint--coral">expired</text>
             </g>
-            <g class="auth-story__renewed">
+            <g data-auth-sub="6 7">
               <use href="#auth-access-token" x="79" y="353"/>
               <use href="#auth-refresh-token" x="210" y="353"/>
               <text x="205" y="443" text-anchor="middle" class="auth-story__accent">New tokens</text>
             </g>
-            <text x="487" y="305" text-anchor="middle" class="auth-story__reject">401 · Expired</text>
-            <path d="M594 321H375" class="auth-story__refresh-route"/>
-            <path d="M375 360H595" class="auth-story__refresh-route"/>
-            <path d="M883 359H952V186H1069" class="auth-story__refresh-route"/>
-            <path d="M1069 208H975V389H883" class="auth-story__refresh-route"/>
-            <path d="M594 391H375" class="auth-story__refresh-route"/>
-            <g class="auth-story__retry">
+
+            <g data-auth-sub="4">
+              <path d="M375 423H594" class="auth-story__request"/>
+              <text x="487" y="458" text-anchor="middle" class="auth-story__hint">old access token</text>
+              <path d="M594 321H375" class="auth-story__refresh-route"/>
+              <text x="487" y="305" text-anchor="middle" class="auth-story__reject">401 · Expired</text>
+              <circle r="9" class="auth-story__runner" style="offset-path:path('M375 423H594')"/>
+              <circle r="9" class="auth-story__runner auth-story__runner--coral" style="offset-path:path('M594 321H375');--auth-delay:1600ms"/>
+            </g>
+
+            <g data-auth-sub="5">
+              <path d="M375 360H595" class="auth-story__refresh-route"/>
+              <path d="M883 359H952V186H1069" class="auth-story__refresh-route"/>
+              <text x="487" y="342" text-anchor="middle" class="auth-story__hint auth-story__hint--coral">refresh token</text>
+              <text x="770" y="230" text-anchor="middle" class="auth-story__hint auth-story__hint--coral">POST /auth/refresh</text>
+              <circle r="9" class="auth-story__runner auth-story__runner--coral" style="offset-path:path('M375 360H952V186H1069')"/>
+            </g>
+
+            <g data-auth-sub="6">
+              <path d="M1069 208H975V389H883" class="auth-story__refresh-route"/>
+              <path d="M594 391H375" class="auth-story__refresh-route"/>
+              <text x="1225" y="318" text-anchor="middle" class="auth-story__hint">hash matches ✓</text>
+              <text x="1225" y="350" text-anchor="middle" class="auth-story__hint auth-story__hint--coral">old refresh token revoked</text>
+              <text x="487" y="420" text-anchor="middle" class="auth-story__hint">new pair</text>
+              <circle r="9" class="auth-story__runner auth-story__runner--coral" style="offset-path:path('M1069 208H975V391H375')"/>
+            </g>
+
+            <g data-auth-sub="7">
               <path d="M375 423H594" class="auth-story__request"/>
               <path d="M883 422H941V526H1069" class="auth-story__request"/>
-              <text x="487" y="458" text-anchor="middle" class="auth-story__accent">Retry</text>
+              <text x="487" y="458" text-anchor="middle" class="auth-story__accent">Retry once</text>
+              <text x="487" y="404" text-anchor="middle" class="auth-story__hint">new access token</text>
+              <use href="#auth-check" x="739" y="277"/>
+              <circle r="9" class="auth-story__runner" style="offset-path:path('M375 423H941V526H1069')"/>
             </g>
-            <circle r="9" class="auth-story__runner auth-story__runner--coral" style="offset-path:path('M594 321H375')"/>
-            <circle r="9" class="auth-story__runner auth-story__runner--coral" style="offset-path:path('M375 360H952V186H1069');--auth-delay:590ms"/>
-            <circle r="9" class="auth-story__runner auth-story__runner--coral" style="offset-path:path('M1069 208H975V391H375');--auth-delay:1190ms"/>
-            <circle r="9" class="auth-story__runner" style="offset-path:path('M375 423H941V526H1069');--auth-delay:1890ms"/>
           </g>
 
           <g class="auth-story__protected">
@@ -642,57 +797,83 @@
         </svg>
       </div>
     </section>
-    <section class="slide technical-story ownership-slide" data-reveal-count="4" data-reveal-step="0" aria-labelledby="account-title" inert aria-hidden="true">
-      <h2 id="account-title">How sign-up creates a profile</h2>
-      <div class="technical-story__content">
-        <div class="technical-story__cues">
-          <p data-story-cue="1" class="technical-story__cue">Auth saves the credentials and the registration event in one transaction.</p>
-          <p data-story-cue="2" class="technical-story__cue">The outbox relay publishes the saved event to Kafka.</p>
-          <p data-story-cue="3" class="technical-story__cue">User creates the profile with the same account ID.</p>
+    <section class="slide jwt-slide" data-reveal-count="11" data-reveal-step="0" aria-labelledby="jwt-why-title" inert aria-hidden="true">
+      <!-- Speaker: every → reveals the next card or line (11 steps). Step 6: someone edits the role to ADMIN, the signature no longer matches. -->
+      <div class="jwt-slide__state jwt-slide__why" data-jwt-step="0" data-jwt-until="1">
+        <h2 id="jwt-why-title">Why JWT, not sessions?</h2>
+        <div class="jwt-slide__compare">
+          <div class="jwt-slide__option">
+            <h3>Server sessions</h3>
+            <ul role="list">
+              <li class="is-con">The server stores who is logged in</li>
+              <li class="is-con">Every service must look the session up in a shared store</li>
+              <li class="is-con">Cookie-based, so it needs CSRF protection</li>
+            </ul>
+          </div>
+          <div class="jwt-slide__option is-chosen">
+            <h3>JWT <span>our choice</span></h3>
+            <ul role="list">
+              <li class="is-pro">The token itself carries who you are, signed</li>
+              <li class="is-pro">The gateway checks the signature, no database lookup</li>
+              <li class="is-pro">Stateless: any instance can handle any request</li>
+            </ul>
+          </div>
         </div>
-        <svg class="ownership-story" viewBox="0 0 1680 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="account-diagram-title account-diagram-desc">
-          <title id="account-diagram-title">From account to profile</title>
-          <desc id="account-diagram-desc">Auth saves the credentials and registration event in one transaction. An outbox relay publishes users.registered to Kafka. User creates the profile if absent, using the same user ID.</desc>
-          <defs>
-            <marker id="account-solid-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10z" fill="var(--technical-link)"/></marker>
-            <marker id="account-event-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10z" fill="var(--technical-event)"/></marker>
-          </defs>
-          <rect x="183" y="113" width="133" height="41" rx="10" class="ownership-story__badge--teal"/>
-          <text x="249.5" y="140" class="ownership-story__small" text-anchor="middle">Sign up</text>
-          <path d="M250 162V221" class="ownership-story__edge ownership-story__edge--solid" marker-end="url(#account-solid-arrow)"/>
-          <rect x="30" y="230" width="440" height="266" rx="16" class="ownership-story__panel"/>
-          <text x="62" y="283" class="ownership-story__name" text-anchor="start">Auth</text>
-          <use href="#architecture-postgresql-mark" x="394" y="253" width="36" height="36" aria-hidden="true"/>
-          <text x="62" y="318" class="ownership-story__mono" text-anchor="start">auth_db</text>
-          <rect x="62" y="342" width="199" height="77" rx="12" fill="#126663"/>
-          <text x="83" y="389" class="ownership-story__label" text-anchor="start">Credentials</text>
-          <rect x="275" y="342" width="162" height="77" rx="12" fill="#603e45" stroke="#a57880"/>
-          <path d="M293 366h35v23h-35z m1-20 16 9 17-9" fill="none" stroke="var(--technical-event)" stroke-width="2.3" stroke-linejoin="round"/>
-          <text x="342" y="389" class="ownership-story__label" text-anchor="start">Outbox</text>
-          <path d="M62 436v7a8 8 0 0 0 8 8h359a8 8 0 0 0 8-8v-7" class="ownership-story__bracket"/>
-          <text x="250" y="478" class="ownership-story__small" text-anchor="middle">Same transaction</text>
-          <g data-ownership-reveal="1">
-            <path d="M447 380H701" class="ownership-story__edge ownership-story__edge--event" marker-end="url(#account-event-arrow)"/>
-            <text x="584" y="359" class="ownership-story__mono" text-anchor="middle">users.registered</text>
-            <rect x="710" y="297" width="230" height="168" rx="16" class="ownership-story__dark"/>
-            <g fill="#004c4a" stroke="#b3e8e7" stroke-width="2.4"><path d="M808 324v57m0-27 32-18m-32 18 32 17"/><circle cx="808" cy="324" r="6"/><circle cx="808" cy="354" r="6"/><circle cx="808" cy="381" r="6"/><circle cx="840" cy="336" r="6"/><circle cx="840" cy="371" r="6"/></g>
-            <text x="825" y="436" class="ownership-story__inverse" text-anchor="middle">Kafka</text>
-            <circle r="8" class="ownership-story__pulse ownership-story__pulse--event" data-ownership-motion="1" style="offset-path:path('M447 380H701')"/>
-          </g>
-          <g data-ownership-reveal="2">
-            <path d="M949 380H1198" class="ownership-story__edge ownership-story__edge--event" marker-end="url(#account-event-arrow)"/>
-            <rect x="1207" y="230" width="442" height="266" rx="16" class="ownership-story__panel"/>
-            <text x="1239" y="283" class="ownership-story__name" text-anchor="start">User</text>
-          <use href="#architecture-postgresql-mark" x="1573" y="253" width="36" height="36" aria-hidden="true"/>
-            <text x="1239" y="318" class="ownership-story__mono" text-anchor="start">user_db</text>
-            <rect x="1239" y="342" width="378" height="116" rx="13" fill="#126663"/>
-            <circle cx="1291" cy="400" r="28" fill="#125b59" stroke="#80d9d8" stroke-width="2"/>
-            <circle cx="1291" cy="393" r="6.5" fill="none" stroke="var(--technical-link)" stroke-width="2.5"/><path d="M1278 414c0-10 26-10 26 0" fill="none" stroke="var(--technical-link)" stroke-width="2.5"/>
-            <text x="1340" y="394" class="ownership-story__label" text-anchor="start">Profile</text>
-            <text x="1340" y="425" class="ownership-story__small" text-anchor="start">Same user ID</text>
-            <circle r="8" class="ownership-story__pulse ownership-story__pulse--event" data-ownership-motion="2" style="offset-path:path('M949 380H1198')"/>
-          </g>
-        </svg>
+        <p class="jwt-slide__note" data-jwt-step="1"><strong>Trade-off:</strong> a JWT can’t be cancelled early, so the access token lives only <strong>30&nbsp;min</strong> and the refresh token can be revoked.</p>
+      </div>
+      <div class="jwt-slide__state jwt-slide__what" data-jwt-step="2" data-jwt-until="7">
+        <h2>What is a JWT?</h2>
+        <p class="jwt-slide__token"><span class="is-header" data-jwt-step="3">eyJhbGciOiJIUzI1NiJ9</span>.<span class="is-payload" data-jwt-step="4">eyJzdWIiOiI0ZjNhLi4uIiwicm9sZSI6IlVTRVIifQ</span>.<span class="is-signature" data-jwt-step="5">SflKxwRJSMeKKF2QT4fwpM</span></p>
+        <div class="jwt-slide__parts">
+          <div class="jwt-slide__part is-header" data-jwt-step="3">
+            <h3>Header</h3>
+            <p>Which algorithm signed it</p>
+            <pre>{ "alg": "HS256" }</pre>
+          </div>
+          <div class="jwt-slide__part is-payload" data-jwt-step="4">
+            <h3>Payload</h3>
+            <p>The claims: who and until when</p>
+            <pre>{
+  "sub":   "4f3a…",
+  "email": "nadia@…",
+  "role":  <span class="jwt-slide__role"><span class="is-user">"USER"</span><span class="is-admin">"ADMIN"</span></span>,
+  "iss":   "7irafi-auth-service",
+  "exp":   now + 30 min
+}</pre>
+          </div>
+          <div class="jwt-slide__part is-signature" data-jwt-step="5">
+            <h3>Signature</h3>
+            <p>Proves nobody changed it</p>
+            <pre>HMAC-SHA256(
+  header.payload,
+  secret key
+)</pre>
+            <p class="jwt-slide__reject" data-jwt-step="6">✕ No longer matches → <strong>401 rejected</strong></p>
+          </div>
+        </div>
+        <p class="jwt-slide__note" data-jwt-step="7">Encoded, <strong>not encrypted</strong>: anyone can read it, but only someone with the secret key can sign a valid one.</p>
+      </div>
+      <div class="jwt-slide__state jwt-slide__refresh" data-jwt-step="8" data-jwt-until="10">
+        <h2>Why a refresh token?</h2>
+        <div class="jwt-slide__compare">
+          <div class="jwt-slide__option is-chosen">
+            <h3>Access token</h3>
+            <ul role="list">
+              <li class="is-pro"><strong>30&nbsp;min</strong> · a JWT</li>
+              <li class="is-pro">Sent with every API request</li>
+              <li class="is-pro">Checked by the gateway, no database</li>
+            </ul>
+          </div>
+          <div class="jwt-slide__option is-chosen is-refresh" data-jwt-step="9">
+            <h3>Refresh token</h3>
+            <ul role="list">
+              <li class="is-pro"><strong>7&nbsp;days</strong> · random 32 bytes, not a JWT</li>
+              <li class="is-pro">Sent only to get a new pair of tokens</li>
+              <li class="is-pro">Stored as a SHA-256 hash, so it can be revoked</li>
+            </ul>
+          </div>
+        </div>
+        <p class="jwt-slide__note" data-jwt-step="10"><strong>Why:</strong> a stolen access token dies in 30&nbsp;min, but the user stays signed in for 7&nbsp;days. Each refresh swaps both tokens; if an old refresh token is reused, all of that user’s tokens are revoked.</p>
       </div>
     </section>
     <section class="slide technical-story ownership-slide" data-reveal-count="4" data-reveal-step="0" aria-labelledby="directory-title" inert aria-hidden="true">
@@ -814,13 +995,14 @@
         </div>
       </div>
     </section>
-    <section class="slide technical-story ownership-slide" data-reveal-count="4" data-reveal-step="0" aria-labelledby="migration-title" inert aria-hidden="true">
+    <section class="slide technical-story ownership-slide migration-slide" data-reveal-count="5" data-reveal-step="0" aria-labelledby="migration-title" inert aria-hidden="true">
       <h2 id="migration-title">How Flyway upgrades the database</h2>
       <div class="technical-story__content">
         <div class="technical-story__cues">
           <p data-story-cue="1" class="technical-story__cue">User starts up with the existing PostgreSQL schema.</p>
           <p data-story-cue="2" class="technical-story__cue">Flyway adds two optional avatar fields to the existing profiles.</p>
           <p data-story-cue="3" class="technical-story__cue">Hibernate checks that the upgraded schema matches the application.</p>
+          <p data-story-cue="4" class="technical-story__cue">Flyway records every applied version, so each one runs exactly once.</p>
         </div>
         <svg class="ownership-story" viewBox="0 0 1680 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="migration-diagram-title migration-diagram-desc">
           <title id="migration-diagram-title">Database migrations</title>
@@ -855,6 +1037,29 @@
             <circle cx="1347" cy="379" r="20" fill="#b3e8e7"/><path d="m1338 379 6 6 12-13" fill="none" stroke="#006663" stroke-width="3" stroke-linecap="round"/>
             <text x="1381" y="386" class="ownership-story__label" text-anchor="start">Schema matches</text>
             <circle r="8" class="ownership-story__pulse " data-ownership-motion="2" style="offset-path:path('M1280 346H1111')"/>
+          </g>
+          <g class="migration-story__history" data-migration-only="4">
+            <rect x="30" y="500" width="980" height="200" rx="16" class="ownership-story__panel"/>
+            <text x="62" y="540" class="ownership-story__mono migration-story__table-name">flyway_schema_history</text>
+            <text x="870" y="540" class="ownership-story__small">applied</text>
+            <text x="66" y="578" class="migration-story__row is-muted">V1–V4</text>
+            <text x="210" y="578" class="migration-story__row is-muted">create tables</text>
+            <text x="870" y="578" class="migration-story__ok">✓</text>
+            <text x="66" y="610" class="migration-story__row">V5</text>
+            <text x="210" y="610" class="migration-story__row">add_last_seen_to_user_profiles</text>
+            <text x="870" y="610" class="migration-story__ok">✓</text>
+            <text x="66" y="642" class="migration-story__row">V6</text>
+            <text x="210" y="642" class="migration-story__row">create_user_connections</text>
+            <text x="870" y="642" class="migration-story__ok">✓</text>
+            <rect x="46" y="649" width="948" height="36" rx="8" class="migration-story__new-bg"/>
+            <text x="66" y="674" class="migration-story__row is-new">V7</text>
+            <text x="210" y="674" class="migration-story__row is-new">add_avatar_to_user_profiles</text>
+            <text x="870" y="674" class="migration-story__ok">✓</text>
+            <rect x="1050" y="500" width="600" height="200" rx="16" class="ownership-story__dark"/>
+            <text x="1082" y="548" class="ownership-story__inverse-label">Next start: V1–V7 skipped</text>
+            <text x="1082" y="592" class="ownership-story__inverse-small">Each file is stored with a checksum.</text>
+            <text x="1082" y="626" class="ownership-story__inverse-small">Edit an applied file → startup fails.</text>
+            <text x="1082" y="672" class="migration-story__rule">A change = a new V8 file</text>
           </g>
         </svg>
       </div>
