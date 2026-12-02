@@ -801,7 +801,82 @@
         </svg>
       </div>
     </section>
+    <!-- Handoff from the Tech Lead to the Project Manager. -->
+    <section class="slide team team-manager" data-team-mode="grid" data-reveal-count="2" data-reveal-step="0" aria-labelledby="team-manager-title" inert aria-hidden="true">
+      <div class="team__content">
+        <h2 class="team__title" id="team-manager-title">The team</h2>
+        <p class="team__intro">Meet the team</p>
+        <ul class="team__members" role="list">
+          <li class="team__member" data-team-state="tile" style="--portrait-offset: -15px">
+            <div class="team__lineup-label">
+              <h3>Youssef Rachidi</h3>
+              <p>Product Owner<br> &amp; Developer</p>
+            </div>
+            <div class="team__portrait">
+              <img src="assets/team/yrachidi.jpeg" width="1280" height="1280" alt="">
+            </div>
+            <div class="team__spotlight">
+              <h3>Youssef Rachidi</h3>
+              <p>Product Owner &amp; Developer</p>
+            </div>
+          </li>
+          <li class="team__member" data-team-state="tile" style="--portrait-offset: -3px">
+            <div class="team__lineup-label">
+              <h3>Ayman Elfadl</h3>
+              <p>Developer</p>
+            </div>
+            <div class="team__portrait">
+              <img src="assets/team/aelfadl.jpg" width="1280" height="1280" alt="">
+            </div>
+            <div class="team__spotlight">
+              <h3>Ayman Elfadl</h3>
+              <p>Developer</p>
+            </div>
+          </li>
+          <li class="team__member" data-team-state="tile" data-focus-step="0" style="--portrait-offset: -8px">
+            <div class="team__lineup-label">
+              <h3>Hamza Boutaleb</h3>
+              <p><span class="team__role-lit">Tech Lead</span><br> &amp; Developer</p>
+            </div>
+            <div class="team__portrait">
+              <img src="assets/team/hboutale.jpg" width="800" height="800" alt="">
+            </div>
+            <div class="team__spotlight">
+              <h3>Hamza Boutaleb</h3>
+              <p>Tech Lead &amp; Developer</p>
+            </div>
+          </li>
+          <li class="team__member" data-team-state="tile" style="--portrait-offset: -15px">
+            <div class="team__lineup-label">
+              <h3>Yasser Khoussi</h3>
+              <p>Developer</p>
+            </div>
+            <div class="team__portrait">
+              <img src="assets/team/ykhoussi.jpg" width="1280" height="1280" alt="">
+            </div>
+            <div class="team__spotlight">
+              <h3>Yasser Khoussi</h3>
+              <p>Developer</p>
+            </div>
+          </li>
+          <li class="team__member" data-team-state="tile" data-focus-step="1" style="--portrait-offset: -18px">
+            <div class="team__lineup-label">
+              <h3>Ismail Taha</h3>
+              <p><span class="team__manager team__role-lit">Project Manager</span><br> &amp; Developer</p>
+            </div>
+            <div class="team__portrait">
+              <img src="assets/team/isallali.jpg" width="1280" height="1280" alt="">
+            </div>
+            <div class="team__spotlight">
+              <h3>Ismail Taha</h3>
+              <p>Project Manager &amp; Developer</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
     <section class="slide technical-story brief-slide" data-reveal-count="2" data-reveal-step="0" aria-labelledby="ownership-title" inert aria-hidden="true">
+      <p class="dev-tag">Project Manager</p>
       <h2 id="ownership-title">Team and ownership</h2>
       <div class="technical-story__content">
         <table class="brief-table brief-table--ownership" aria-labelledby="ownership-title">
@@ -816,7 +891,6 @@
             <tr><th scope="row">Yasser Khoussi</th><td>Developer</td><td>Analytics service and account analytics dashboard</td></tr>
           </tbody>
         </table>
-        <p class="brief-slide__source">Source: README, Team Information</p>
       </div>
     </section>
     <section class="slide technical-story brief-slide" data-reveal-count="2" data-reveal-step="0" aria-labelledby="working-title" inert aria-hidden="true">
@@ -829,7 +903,6 @@
           <div><dt>Issue tracking</dt><dd>GitHub Issues for failing tests and for slow builds and startup.</dd></div>
           <div><dt>Communication</dt><dd>Discord, WhatsApp and in-person syncs at 1337.</dd></div>
         </dl>
-        <p class="brief-slide__source">Sources: README, Project Management; commits on main without merges; GitHub Issues</p>
       </div>
     </section>
     <section class="slide technical-story brief-slide" data-reveal-count="2" data-reveal-step="0" aria-labelledby="timeline-title" inert aria-hidden="true">
@@ -846,28 +919,6 @@
             <li style="--commits: 86"><div class="brief-timeline__plot"><strong>86</strong><span class="brief-timeline__bar"></span></div><h3>November</h3><p>ELK, ratings, dashboard, HTTPS. 33 PRs merged</p></li>
           </ol>
         </figure>
-        <p class="brief-slide__source">Sources: git log on main (author dates); GitHub pull requests. No PRs were merged before September.</p>
-      </div>
-    </section>
-    <section class="slide technical-story brief-slide" data-reveal-count="2" data-reveal-step="0" aria-labelledby="contributions-title" inert aria-hidden="true">
-      <h2 id="contributions-title">Contributions by member</h2>
-      <div class="technical-story__content">
-        <table class="brief-table brief-table--numbers" aria-labelledby="contributions-title">
-          <thead>
-            <tr><th scope="col">Member</th><th scope="col">PRs merged</th><th scope="col">Reviews given</th><th scope="col">Commits on main</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Ayman Elfadl</th><td>17</td><td>10</td><td>115</td></tr>
-            <tr><th scope="row">Ismail Taha</th><td>12</td><td>6</td><td>13</td></tr>
-            <tr><th scope="row">Youssef Rachidi</th><td>11</td><td>6</td><td>121</td></tr>
-            <tr><th scope="row">Hamza Boutaleb</th><td>7</td><td>8</td><td>66</td></tr>
-            <tr><th scope="row">Yasser Khoussi</th><td>4</td><td>0</td><td>4</td></tr>
-          </tbody>
-          <tfoot>
-            <tr><th scope="row">Team total</th><td>51</td><td>30</td><td>319</td></tr>
-          </tfoot>
-        </table>
-        <p class="brief-slide__source">These counts don’t measure effort. A squash merge turns a whole PR into one commit, and work pushed straight to main has no PR. Ismail’s 12 include PR #11, which was removed from main and redone as #19. One more commit, from the “herafi” Git name, isn’t assigned to anyone.<br>Sources: GitHub PRs by author, human reviews on others’ PRs; git log without merges, Git names combined</p>
       </div>
     </section>
     <section class="slide technical-story brief-slide" data-reveal-count="4" data-reveal-step="0" aria-labelledby="pm-role-title" inert aria-hidden="true">
@@ -878,7 +929,6 @@
           <li class="brief-stats__item" data-brief-reveal="2"><strong>6</strong><h3>Reviews on teammates’ PRs</h3><p>Covering ratings, notifications, analytics and Docker.</p></li>
           <li class="brief-stats__item" data-brief-reveal="3"><strong>1</strong><h3>Team meeting a week</h3><p>To share progress and plan the next tasks.</p></li>
         </ul>
-        <p class="brief-slide__source">Sources: GitHub issues, PRs and reviews; README</p>
       </div>
     </section>
     <!-- Handoff to my developer part: opens with Ismail (Project Manager) still in focus after the PM slides,
@@ -1627,7 +1677,7 @@
     <section class="slide technical-story ownership-slide prep-slide creation-slide" data-prep-slide data-reveal-count="5" data-reveal-step="0" aria-labelledby="creation-title" inert aria-hidden="true">
       <!-- JobService.create and OutboxEventWriter.recordJobEvent commit the job and two
            destination snapshots in one transaction. The relay runs independently.
-           Sources: backend/job-service/.../service/JobService.java and OutboxEventWriter.java. -->
+           -->
       <h2 id="creation-title">Creating a job</h2>
       <div class="technical-story__content">
         <div class="technical-story__cues">
@@ -2996,7 +3046,6 @@
           <li class="brief-stats__item" data-brief-reveal="2"><strong>2</strong><h3>Major modules led</h3><p>ELK and monitoring, worth 4 of the 21 points claimed.</p></li>
           <li class="brief-stats__item" data-brief-reveal="3"><strong>6</strong><h3>Alert rules</h3><p>For outages, errors, latency, database pool, memory and disk.</p></li>
         </ul>
-        <p class="brief-slide__source">Sources: GitHub PRs; README; alerts.yml. The 12 PRs include #11, which was removed from main and redone as #19.</p>
       </div>
     </section>
     <section class="slide technical-story brief-slide" data-reveal-count="2" data-reveal-step="0" aria-labelledby="deliveries-title" inert aria-hidden="true">
@@ -3017,7 +3066,6 @@
             <tr><th scope="row">19 Nov</th><td>Shared-kernel, Makefile</td><td>Shared request-ID code, simple commands</td><td>#41, #49, #51</td></tr>
           </tbody>
         </table>
-        <p class="brief-slide__source">Sources: GitHub pull requests, README, DevOps work log</p>
       </div>
     </section>
     <section class="slide technical-story deployment-slide" data-reveal-count="5" data-reveal-step="0" aria-labelledby="deployment-title" inert aria-hidden="true">
@@ -3512,75 +3560,6 @@
         </svg>
       </div>
     </section>
-    <section class="slide technical-story brief-slide" data-reveal-count="3" data-reveal-step="0" aria-labelledby="lessons-title" inert aria-hidden="true">
-      <h2 id="lessons-title">Lessons learned</h2>
-      <div class="technical-story__content">
-        <div class="brief-lessons">
-          <section class="brief-lessons__group">
-            <h3>What worked</h3>
-            <ul>
-              <li>Each service had a clear owner, so we could work in parallel.</li>
-              <li>On 37 of 51 merged PRs, a teammate reviewed or merged the work.</li>
-              <li>Teammates requested changes in 4 reviews.</li>
-              <li>DevOps work was delivered in small steps.</li>
-            </ul>
-          </section>
-          <section class="brief-lessons__group" data-brief-reveal="2">
-            <h3>What I would change</h3>
-            <ul>
-              <li>Require a teammate’s review: 14 PRs were merged by their author without one.</li>
-              <li>Merge earlier: 12 of 51 PRs were merged on 21&nbsp;November.</li>
-              <li>Run tests automatically on every PR, because the repo has no CI workflow.</li>
-              <li>Give every open issue an owner and a deadline: 4&nbsp;are still open.</li>
-            </ul>
-          </section>
-        </div>
-        <p class="brief-slide__source">Sources: GitHub pull requests, human reviews and issues (1 December 2026); repository files</p>
-      </div>
-    </section>
-    <section class="slide closing-slide closing-summary" data-reveal-count="3" data-reveal-step="0" aria-labelledby="challenges-title" inert aria-hidden="true">
-      <h2 id="challenges-title">Challenges we faced</h2>
-      <table class="closing-challenges" aria-labelledby="challenges-title">
-        <thead>
-          <tr>
-            <th scope="col">Challenge</th>
-            <th scope="col">How we handled it</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr data-show="0">
-            <th scope="row">
-              <strong>Service startup</strong>
-              <span>Services could start before Kafka topics were ready.</span>
-            </th>
-            <td>
-              <strong>Wait for Kafka topics</strong>
-              <span>Check that the required topics exist before dependent services start.</span>
-            </td>
-          </tr>
-          <tr data-show="1">
-            <th scope="row">
-              <strong>Reliable Kafka events</strong>
-              <span>A database write can succeed before its event is published.</span>
-            </th>
-            <td>
-              <strong>Transactional outbox</strong>
-              <span>Save the change and its event in one transaction, then publish from the outbox.</span>
-            </td>
-          </tr>
-          <tr data-show="2">
-            <th scope="row">
-              <strong>Missed notifications</strong>
-              <span>A disconnected browser can miss a live update.</span>
-            </th>
-            <td>
-              <strong>Catch up on reconnect</strong>
-              <span>Store the alert and reload the inbox when the browser reconnects.</span>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
     <section class="slide closing-slide closing-summary" data-reveal-count="3" data-reveal-step="0" aria-labelledby="future-title" inert aria-hidden="true">
       <h2 id="future-title">What we could add</h2>
       <ul class="closing-features" role="list">
@@ -3610,7 +3589,7 @@
   <nav class="slide-controls" aria-label="Presentation navigation">
     <button type="button" id="previous-slide" aria-label="Previous slide" disabled>‹</button>
     <label class="slide-controls__picker">
-      <span id="slide-number" aria-hidden="true">1 / 46</span>
+      <span id="slide-number" aria-hidden="true">1 / 52</span>
       <select id="slide-picker" aria-label="Go to slide"></select>
     </label>
     <button type="button" id="next-slide" aria-label="Next slide">›</button>

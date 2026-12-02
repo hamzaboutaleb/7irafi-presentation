@@ -215,6 +215,8 @@ function moveSlide(direction, skipReveals = false) {
 
 const teamHandoff = document.querySelector('.team-handoff');
 const teamDev = document.querySelector('.team-dev');
+const teamManager = document.querySelector('.team-manager');
+const ownershipSlide = document.querySelector('[aria-labelledby="ownership-title"]');
 const teamAyman = document.querySelector('.team-ayman');
 const migrationSlide = document.querySelector('.migration-slide');
 const gatewaySlide = document.querySelector('.gateway-slide');
@@ -232,6 +234,9 @@ const roleFlights = [
   { from: teamHandoff, label: teamHandoff.querySelector('.team__tl'),
     to: technologySlide, target: technologyLead, arriving: 'tl-arriving',
     ready: slide => slide.hasAttribute('data-team-focus') },
+  { from: teamManager, label: teamManager.querySelector('.team__manager'),
+    to: ownershipSlide, target: ownershipSlide.querySelector('.dev-tag'), arriving: 'dev-arriving',
+    ready: slide => Boolean(slide.querySelector('[data-focus] .team__manager')) },
   { from: teamDev, label: teamDev.querySelector('.team__dev'),
     to: gatewaySlide, target: gatewaySlide.querySelector('.dev-tag'), arriving: 'dev-arriving',
     ready: slide => slide.hasAttribute('data-team-focus') },
